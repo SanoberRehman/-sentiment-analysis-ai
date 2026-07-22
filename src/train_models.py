@@ -1,6 +1,5 @@
 import json
 import os
-import pickle
 import sys
 
 import numpy as np
@@ -11,6 +10,7 @@ from sklearn.naive_bayes import MultinomialNB
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 from src.features import MODELS_DIR, build_tfidf
+from src.model_io import safe_pickle_dump
 from src.lstm_model import train_lstm
 from src.preprocessing import load_csv, load_imdb
 
@@ -27,10 +27,7 @@ def evaluate(name, y_true, y_pred):
 
 
 def save_model(model, filename):
-    os.makedirs(MODELS_DIR, exist_ok=True)
-    path = os.path.join(MODELS_DIR, filename)
-    with open(path, "wb") as f:
-        pickle.dump(model, f)
+    safe_pickle_dump(model, MODELS_DIR, filename)
     print(f"Saved {filename}")
 
 

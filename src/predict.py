@@ -1,5 +1,4 @@
 import os
-import pickle
 import sys
 
 import numpy as np
@@ -7,6 +6,7 @@ from tensorflow.keras.models import load_model
 from tensorflow.keras.preprocessing.sequence import pad_sequences
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from src.model_io import safe_pickle_load
 from src.preprocessing import clean_text
 
 MODELS_DIR = os.path.join(os.path.dirname(__file__), "..", "models")
@@ -14,10 +14,8 @@ MAX_LEN = 200
 
 
 def load_tfidf_model(name):
-    with open(os.path.join(MODELS_DIR, "tfidf_vectorizer.pkl"), "rb") as f:
-        vectorizer = pickle.load(f)
-    with open(os.path.join(MODELS_DIR, name), "rb") as f:
-        model = pickle.load(f)
+    vectorizer = safe_pickle_load(MODELS_DIR, "tfidf_vectorizer.pkl")
+    model = safe_pickle_load(MODELS_DIR, name)
     return vectorizer, model
 
 
@@ -40,8 +38,7 @@ def predict_sklearn(text: str, model_name: str) -> dict:
 def predict_lstm(text: str) -> dict:
     """Predict sentiment using the LSTM model."""
     model = load_model(os.path.join(MODELS_DIR, "lstm_model.keras"))
-    with open(os.path.join(MODELS_DIR, "lstm_tokenizer.pkl"), "rb") as f:
-        tokenizer = pickle.load(f)
+    tokenizer = safe_pickle_load(MODELS_DIR, "lstm_tokenizer.pkl")
 
     cleaned = clean_text(text)
     seq = tokenizer.texts_to_sequences([cleaned])

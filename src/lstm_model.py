@@ -61,9 +61,8 @@ def train_lstm(df_train, df_test, epochs=5, batch_size=64):
     os.makedirs(MODELS_DIR, exist_ok=True)
     model.save(os.path.join(MODELS_DIR, "lstm_model.keras"))
 
-    import pickle
-    with open(os.path.join(MODELS_DIR, "lstm_tokenizer.pkl"), "wb") as f:
-        pickle.dump(tokenizer, f)
+    from src.model_io import safe_pickle_dump
+    safe_pickle_dump(tokenizer, MODELS_DIR, "lstm_tokenizer.pkl")
 
     print("Saved lstm_model.keras and lstm_tokenizer.pkl")
     return model, tokenizer, {"accuracy": acc, "confusion_matrix": cm.tolist()}

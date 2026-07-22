@@ -1,0 +1,6 @@
+{
+  "logistic_regression.pkl": "9b180da5a537400cf52245164d8d2cd7b145c038d8c1bc3f5caf68e5c877fd0f",
+  "lstm_tokenizer.pkl": "e78d2008118589864de71664afcbeb37987443b2ee836a8a0551beff9aa8bcfb",
+  "naive_bayes.pkl": "2c814e7a460d54d9834e5aec4888da53c758f072f0ae2be2247bca7789e63375",
+  "tfidf_vectorizer.pkl": "88e70d287be78ce82a5d7f3c686986221f41c612d1757f3c483ffadc398f8ca8"
+}
